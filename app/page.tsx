@@ -33,7 +33,7 @@ export default function Home() {
           <CardContent>
             <div className="flex flex-wrap gap-4">
               <Link href="/predictor">
-                <Button>Playoff Predictor</Button>
+                <Button>CFP Simulation</Button>
               </Link>
               <Link href="/teams">
                 <Button variant="outline">All Teams</Button>

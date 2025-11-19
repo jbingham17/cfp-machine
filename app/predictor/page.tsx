@@ -7,6 +7,7 @@ import { GamePredictor } from "@/components/games/game-predictor";
 import { ConferenceStandings } from "@/components/conferences/conference-standings";
 import { usePredictionStore } from "@/store/predictions";
 import { Badge } from "@/components/ui/badge";
+import { SimulationScreen } from "@/components/simulation/SimulationScreen";
 
 const mockGames = [
   {
@@ -91,16 +92,29 @@ const mockStandings = {
 export default function PredictorPage() {
   const { predictions, clearPredictions } = usePredictionStore();
   const [activeConference, setActiveConference] = useState<string>("sec");
+  const [showSimulation, setShowSimulation] = useState<boolean>(true);
 
   const predictionCount = predictions.size;
+
+  // Show main simulation screen by default
+  if (showSimulation) {
+    return <SimulationScreen />;
+  }
 
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="mb-8">
-        <h1 className="text-4xl font-bold mb-2">Playoff Predictor</h1>
-        <p className="text-muted-foreground">
-          Predict game outcomes to see how they affect conference championships
-        </p>
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-4xl font-bold mb-2">Playoff Predictor</h1>
+            <p className="text-muted-foreground">
+              Predict game outcomes to see how they affect conference championships
+            </p>
+          </div>
+          <Button onClick={() => setShowSimulation(true)} variant="outline">
+            View Simulation Screen
+          </Button>
+        </div>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-3">

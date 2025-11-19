@@ -54,6 +54,14 @@ interface TeamRecord {
   };
 }
 
+interface GamePrediction {
+  gameId: number;
+  homeWinProbability?: number;
+  awayWinProbability?: number;
+  spread?: number;
+  overUnder?: number;
+}
+
 class CFBApiClient {
   private config: ApiConfig;
 
@@ -64,7 +72,7 @@ class CFBApiClient {
     };
   }
 
-  private async fetchApi<T>(endpoint: string, params?: Record<string, any>): Promise<T> {
+  private async fetchApi<T>(endpoint: string, params?: Record<string, string | number | undefined>): Promise<T> {
     const url = new URL(`${this.config.baseUrl}${endpoint}`);
     
     if (params) {
@@ -137,10 +145,27 @@ class CFBApiClient {
   async getConferenceStandings(params: {
     year: number;
     conference?: string;
-  }): Promise<any> {
-    return this.fetchApi("/standings", params);
+  }): Promise<unknown> {
+    return this.fetchApi<unknown>("/standings", params);
+  }
+
+  async getGamePredictions(params: {
+    year: number;
+    week?: number;
+    seasonType?: string;
+    team?: string;
+  }): Promise<GamePrediction[]> {
+    return this.fetchApi<GamePrediction[]>("/predictions", params);
+  }
+
+  async getRankings(params: {
+    year: number;
+    week?: number;
+    seasonType?: string;
+  }): Promise<unknown[]> {
+    return this.fetchApi<unknown[]>("/rankings", params);
   }
 }
 
 export default CFBApiClient;
-export type { Team, Conference, Game, TeamRecord };
+export type { Team, Conference, Game, TeamRecord, GamePrediction };

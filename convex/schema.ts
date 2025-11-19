@@ -74,4 +74,88 @@ export default defineSchema({
     errorMessage: v.optional(v.string()),
   }).index("by_type_season", ["syncType", "season"])
     .index("by_status", ["status"]),
+
+  // Bracket storage for sharing predictions
+  brackets: defineTable({
+    bracketId: v.string(), // Short shareable ID
+    season: v.number(),
+    week: v.number(),
+    createdAt: v.string(),
+    updatedAt: v.string(),
+    
+    // User selections and simulation results
+    selectedGames: v.array(v.object({
+      gameId: v.number(),
+      homeTeamId: v.number(),
+      awayTeamId: v.number(),
+      homeTeam: v.string(),
+      awayTeam: v.string(),
+      winner: v.union(v.literal("home"), v.literal("away")),
+      homeScore: v.optional(v.number()),
+      awayScore: v.optional(v.number()),
+      userSelected: v.boolean(),
+      week: v.number(),
+      season: v.number(),
+    })),
+    
+    simulatedGames: v.array(v.object({
+      gameId: v.number(),
+      homeTeamId: v.number(),
+      awayTeamId: v.number(),
+      homeTeam: v.string(),
+      awayTeam: v.string(),
+      winner: v.union(v.literal("home"), v.literal("away")),
+      homeScore: v.optional(v.number()),
+      awayScore: v.optional(v.number()),
+      userSelected: v.boolean(),
+      week: v.number(),
+      season: v.number(),
+    })),
+    
+    // Predictions
+    conferenceChampions: v.array(v.object({
+      conference: v.string(),
+      teamId: v.number(),
+      team: v.string(),
+      record: v.object({
+        teamId: v.number(),
+        team: v.string(),
+        wins: v.number(),
+        losses: v.number(),
+        conferenceWins: v.number(),
+        conferenceLosses: v.number(),
+        conference: v.optional(v.string()),
+        division: v.optional(v.string()),
+      }),
+    })),
+    
+    cfpRankings: v.object({
+      teams: v.array(v.object({
+        rank: v.number(),
+        teamId: v.number(),
+        team: v.string(),
+        record: v.object({
+          teamId: v.number(),
+          team: v.string(),
+          wins: v.number(),
+          losses: v.number(),
+          conferenceWins: v.number(),
+          conferenceLosses: v.number(),
+          conference: v.optional(v.string()),
+          division: v.optional(v.string()),
+        }),
+        conferenceChampion: v.boolean(),
+        strengthOfSchedule: v.optional(v.number()),
+      })),
+      playoffTeams: v.array(v.any()), // Same structure as teams
+      top4Byes: v.array(v.any()),
+      hosts: v.array(v.any()),
+      visitors: v.array(v.any()),
+    }),
+    
+    // Metadata
+    viewCount: v.number(),
+    simulationSeed: v.optional(v.number()),
+  }).index("by_bracket_id", ["bracketId"])
+    .index("by_season_week", ["season", "week"]),
 });
